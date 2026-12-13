@@ -1,5 +1,6 @@
-## 🌐 Live Demo ##
-Try the live application here: Yashaswirathore876.pythonanywhere.com
+## 🌐 Live Demo
+**Try the live application here:** https://pythonanywhere.com
+
 # 📩 SMS Spam Detector (NLP + Django Web App)
 
 An end-to-end Machine Learning and Natural Language Processing (NLP) web application built with **Python** and **Django**. This project classifies text messages as **Spam** or **Normal (Safe)** in real time along with a prediction confidence percentage.
