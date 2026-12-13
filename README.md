@@ -1,4 +1,4 @@
-## 🌐 Live Demo
+## 🌐 Live Demo ##
 **Try the live application here:** [Live Web App](Yashaswirathore876.pythonanywhere.com)
 # 📩 SMS Spam Detector (NLP + Django Web App)
 
