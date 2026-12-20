@@ -2,7 +2,7 @@
 
 A real-time, AI-powered SMS spam and scam detection web application built with **Django** and **Machine Learning (NLP)**. Designed with a modern, responsive interface, it detects traditional spam as well as modern link-based and emotional scams.
 
-🔗 **Live Demo:** https://onrender.com
+🔗 **Live Demo:** https://sms-spam-detector-django-1.onrender.com
 
 ---
 
