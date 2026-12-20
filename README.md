@@ -1,69 +1,53 @@
-## 🌐 Live Demo
-**Try the live application here:** https://pythonanywhere.com
+# 🛡️ AI SMS Spam Shield
 
-# 📩 SMS Spam Detector (NLP + Django Web App)
+A real-time, AI-powered SMS spam and scam detection web application built with **Django** and **Machine Learning (NLP)**. Designed with a modern, responsive interface, it detects traditional spam as well as modern link-based and emotional scams.
 
-An end-to-end Machine Learning and Natural Language Processing (NLP) web application built with **Python** and **Django**. This project classifies text messages as **Spam** or **Normal (Safe)** in real time along with a prediction confidence percentage.
+🔗 **Live Demo:** https://onrender.com
 
 ---
 
-## 🚀 Key Features
-* **Real-Time Classification:** Instantly predicts whether an SMS or text message is Spam or Safe.
-* **Confidence Score:** Displays how confident the model is about its prediction (e.g., `94.5% Sure`).
-* **Pre-trained ML Pipeline:** Uses `joblib` to load a serialized `CountVectorizer` and `Multinomial Naive Bayes` model for fast inference without retraining on every request.
-* **Clean Web Interface:** Simple and responsive HTML/CSS frontend connected to a Django backend.
+## ✨ Key Features
+
+- **🤖 Hybrid AI & NLP Detection:** Combines a trained Machine Learning model (`.pkl`) with smart heuristic checks to catch phishing links, OTP frauds, and emotional/urgency scams.
+- **🌐 Bilingual Support (English & हिंदी):** Instant one-click language toggle between English and Hindi for accessible, user-friendly threat analysis.
+- **🌗 Dark & Light Mode:** Sleek, modern UI with seamless theme switching.
+- **🎤 Voice Input:** Built-in speech-to-text support (`Speak`) so users can dictate suspicious messages hands-free.
+- **⚡ One-Click Sample Testing:** Built-in `Test Spam SMS` and `Test Safe SMS` buttons to quickly test the detector.
+- **📊 Confidence Scoring:** Displays clear prediction verdicts along with probability/confidence insights.
 
 ---
 
 ## 🛠️ Tech Stack
-* **Backend Framework:** Django (Python)
-* **Machine Learning & NLP:** Scikit-learn (`CountVectorizer`, `MultinomialNB`)
-* **Model Serialization:** Joblib
-* **Frontend:** HTML5, CSS3
-* **Database:** SQLite3
+
+- **Backend:** Python, Django, Gunicorn
+- **Machine Learning / NLP:** Scikit-learn, Pandas, NumPy, Pickle (`.pkl`)
+- **Frontend:** HTML5, CSS3, JavaScript (Web Speech API)
+- **Deployment:** Render
 
 ---
 
-## 📂 Project Structure
-```text
-SMS-Spam-Detector-Django/
-├── mywebsite/          # Main Django project configuration (settings, urls)
-├── nlp_app/            # Core application containing views, URLs, and ML assets
-│   ├── templates/      # HTML frontend (index.html)
-│   ├── train_model.py  # Script to train and save the NLP model
-│   ├── model.pkl       # Saved Multinomial Naive Bayes model
-│   └── vectorizer.pkl  # Saved CountVectorizer
-├── manage.py           # Django CLI utility
-└── requirements.txt    # Python dependencies
-```
-
----
-
-## ⚙️ How to Run Locally
+## 🚀 Run Locally
 
 1. **Clone the repository:**
-   ```bash
-   git clone https://github.com
-   cd SMS-Spam-Detector-Django
-   ```
+~~~bash
+git clone https://github.com
+cd SMS-Spam-Detector-Django
+~~~
 
-2. **Create and activate a virtual environment:**
-   ```bash
-   python -m venv venv
-   # On Windows:
-   venv\Scripts\activate
-   ```
+2. **Install dependencies:**
+~~~bash
+pip install -r requirements.txt
+~~~
 
-3. **Install required packages:**
-   ```bash
-   pip install -r requirements.txt
-   ```
+3. **Run the Django development server:**
+~~~bash
+python manage.py runserver
+~~~
 
-4. **Run database migrations and start the server:**
-   ```bash
-   python manage.py migrate
-   python manage.py runserver
-   ```
+4. **Open in browser:**
+Visit `http://127.0.0.1:8000` to test the app locally.
 
-5. **Open in browser:**
-   Visit `http://127.0.0` to test the application.
+---
+
+## ⚠️ Note on Live Demo
+Hosted on Render's free tier—if the app hasn't been used for 15 minutes, the first request may take **30–50 seconds** to wake up the server.
