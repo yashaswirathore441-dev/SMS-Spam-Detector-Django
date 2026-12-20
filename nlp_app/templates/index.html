@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI SMS Spam Shield</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+            --card-bg: rgba(30, 41, 59, 0.85);
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --input-bg: #0f172a;
+            --border-color: #334155;
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+        }
+        body.light-mode {
+            --bg-gradient: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-main: #0f172a;
+            --text-sub: #475569;
+            --input-bg: #f8fafc;
+            --border-color: #cbd5e1;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: background 0.4s ease;
+        }
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            width: 100%;
+            max-width: 560px;
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+            color: var(--text-main);
+            transition: all 0.3s ease;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+        .ai-badge {
+            background: rgba(99, 102, 241, 0.2);
+            color: #818cf8;
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .controls {
+            display: flex;
+            gap: 8px;
+        }
+        .pill-btn {
+            background: rgba(148, 163, 184, 0.15);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .pill-btn:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+        h2 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            background: linear-gradient(to right, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        p.subtitle {
+            color: var(--text-sub);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .samples {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .sample-chip {
+            font-size: 12px;
+            padding: 5px 10px;
+            border-radius: 8px;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .sample-chip:hover {
+            background: rgba(99, 102, 241, 0.25);
+        }
+        .textarea-wrapper {
+            position: relative;
+        }
+        textarea {
+            width: 100%;
+            height: 140px;
+            padding: 16px;
+            padding-bottom: 40px;
+            background: var(--input-bg);
+            color: var(--text-main);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            font-size: 15px;
+            resize: none;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        textarea:focus {
+            border-color: var(--accent);
+        }
+        .tools-bar {
+            position: absolute;
+            bottom: 10px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .mini-btn {
+            background: rgba(148, 163, 184, 0.2);
+            border: none;
+            color: var(--text-main);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .mini-btn:hover {
+            background: var(--accent);
+            color: white;
+        }
+        .recording {
+            background: #ef4444 !important;
+            color: white !important;
+            animation: pulse 1.2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+        .char-count {
+            font-size: 12px;
+            color: var(--text-sub);
+        }
+        .submit-btn {
+            width: 100%;
+            margin-top: 18px;
+            padding: 15px;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.5);
+            transition: transform 0.15s, box-shadow 0.2s;
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px -5px rgba(99, 102, 241, 0.6);
+        }
+        .result-card {
+            margin-top: 22px;
+            padding: 18px;
+            border-radius: 16px;
+            animation: fadeIn 0.4s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .spam-alert {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid #ef4444;
+            color: #fca5a5;
+        }
+        body.light-mode .spam-alert {
+            color: #b91c1c;
+        }
+        .safe-alert {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid #10b981;
+            color: #6ee7b7;
+        }
+        body.light-mode .safe-alert {
+            color: #047857;
+        }
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        .progress-bg {
+            width: 100%;
+            height: 8px;
+            background: rgba(148, 163, 184, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.6s ease;
+        }
+        .ai-reason {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="top-bar">
+        <span class="ai-badge">✨ AI POWERED NLP</span>
+        <div class="controls">
+            <button type="button" class="pill-btn" onclick="toggleTheme()" id="themeBtn">☀️ Light</button>
+            <button type="button" class="pill-btn" onclick="toggleLanguage()" id="langBtn">🌐 हिंदी</button>
+        </div>
+    </div>
+
+    <h2 id="title">AI SMS Spam Shield</h2>
+    <p class="subtitle" id="subtitle">Real-time intelligent threat & spam detection</p>
+
+    <!-- Quick Test Sample Buttons -->
+    <div class="samples">
+        <span class="sample-chip" onclick="fillSample('spam')" id="sampleSpam">⚡ Test Spam SMS</span>
+        <span class="sample-chip" onclick="fillSample('safe')" id="sampleSafe">💬 Test Safe SMS</span>
+    </div>
+
+    <form method="POST" id="aiForm">
+        {% csrf_token %}
+        <div class="textarea-wrapper">
+            <textarea name="message" id="msgBox" placeholder="Paste or speak any SMS here..." oninput="updateCount()" required>{{ message }}</textarea>
+            <div class="tools-bar">
+                <div style="display: flex; gap: 6px;">
+                    <button type="button" class="mini-btn" onclick="startVoice()" id="micBtn">🎤 Speak</button>
+                    <button type="button" class="mini-btn" onclick="clearBox()" id="clearBtn">🗑️ Clear</button>
+                </div>
+                <span class="char-count" id="charCount">0 chars</span>
+            </div>
+        </div>
+        <button type="submit" class="submit-btn" id="submitBtn">🚀 Run AI Analysis</button>
+    </form>
+
+    {% if result %}
+        {% if 'spam' in result|lower and 'not' not in result|lower %}
+        <div class="result-card spam-alert" id="resultBox" data-type="spam" data-conf="{{ confidence }}">
+            <div class="result-header">
+                <span id="resTitle">🚨 High Risk: Spam Detected!</span>
+                <span>{{ confidence }}% AI Score</span>
+            </div>
+            <div class="progress-bg">
+                <div class="progress-fill" style="width: {{ confidence }}%; background: #ef4444;"></div>
+            </div>
+            <p class="ai-reason" id="resReason">{{ reason }}</p>
+        </div>
+        {% else %}
+        <div class="result-card safe-alert" id="resultBox" data-type="safe" data-conf="{{ confidence }}">
+            <div class="result-header">
+                <span id="resTitle">✅ Verified: Safe Message</span>
+                <span>{{ confidence }}% AI Score</span>
+            </div>
+            <div class="progress-bg">
+                <div class="progress-fill" style="width: {{ confidence }}%; background: #10b981;"></div>
+            </div>
+            <p class="ai-reason" id="resReason">{{ reason }}</p>
+        </div>
+        {% endif %}
+    {% endif %}
+</div>
+
+<script>
+    let currentLang = 'en';
+
+    function updateCount() {
+        const len = document.getElementById('msgBox').value.length;
+        document.getElementById('charCount').innerText = len + ' chars';
+    }
+    updateCount();
+
+    function clearBox() {
+        document.getElementById('msgBox').value = '';
+        updateCount();
+    }
+
+    function fillSample(type) {
+        const box = document.getElementById('msgBox');
+        if (type === 'spam') {
+            box.value = "CONGRATULATIONS! You have won a FREE ₹50,000 cash prize! Click http://bit.ly and share your OTP immediately.";
+        } else {
+            box.value = "Hey, are we still meeting at 6 PM today near the coffee shop? Let me know.";
+        }
+        updateCount();
+    }
+
+    function toggleTheme() {
+        document.body.classList.toggle('light-mode');
+        const btn = document.getElementById('themeBtn');
+        btn.innerText = document.body.classList.contains('light-mode') ? '🌙 Dark' : '☀️ Light';
+    }
+
+    // Voice-to-Text AI Feature
+    function startVoice() {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+            alert("Voice input is supported in Chrome/Edge browsers.");
+            return;
+        }
+        const recognition = new SpeechRecognition();
+        recognition.lang = currentLang === 'hi' ? 'hi-IN' : 'en-US';
+        const micBtn = document.getElementById('micBtn');
+        
+        recognition.onstart = () => {
+            micBtn.classList.add('recording');
+            micBtn.innerText = currentLang === 'hi' ? '🔴 सुन रहा है...' : '🔴 Listening...';
+        };
+        recognition.onresult = (event) => {
+            document.getElementById('msgBox').value = event.results[0][0].transcript;
+            updateCount();
+        };
+        recognition.onend = () => {
+            micBtn.classList.remove('recording');
+            micBtn.innerText = currentLang === 'hi' ? '🎤 बोलें' : '🎤 Speak';
+        };
+        recognition.start();
+    }
+
+    function toggleLanguage() {
+        const isEn = currentLang === 'en';
+        currentLang = isEn ? 'hi' : 'en';
+
+        document.getElementById('title').innerText = isEn ? 'AI SMS स्पैम शील्ड' : 'AI SMS Spam Shield';
+        document.getElementById('subtitle').innerText = isEn ? 'AI की मदद से असली और फ्रॉड मैसेज की तुरंत पहचान करें' : 'Real-time intelligent threat & spam detection';
+        document.getElementById('msgBox').placeholder = isEn ? 'यहाँ कोई भी SMS लिखें या बोलकर टाइप करें...' : 'Paste or speak any SMS here...';
+        document.getElementById('submitBtn').innerText = isEn ? '🚀 AI जाँच शुरू करें' : '🚀 Run AI Analysis';
+        document.getElementById('langBtn').innerText = isEn ? '🌐 English' : '🌐 हिंदी';
+        document.getElementById('micBtn').innerText = isEn ? '🎤 बोलें' : '🎤 Speak';
+        document.getElementById('clearBtn').innerText = isEn ? '🗑️ साफ़ करें' : '🗑️ Clear';
+        document.getElementById('sampleSpam').innerText = isEn ? '⚡ स्पैम सैंपल टेस्ट' : '⚡ Test Spam SMS';
+        document.getElementById('sampleSafe').innerText = isEn ? '💬 सेफ़ सैंपल टेस्ट' : '💬 Test Safe SMS';
+
+        const resultBox = document.getElementById('resultBox');
+        if (resultBox) {
+            const resTitle = document.getElementById('resTitle');
+            const resReason = document.getElementById('resReason');
+            if (resultBox.dataset.type === 'spam') {
+                resTitle.innerText = isEn ? '🚨 खतरा: यह एक स्पैम मैसेज है!' : '🚨 High Risk: Spam Detected!';
+                resReason.innerText = isEn ? 'AI विश्लेषण: इस मैसेज में संदिग्ध लिंक, लालच या धोखाधड़ी वाले शब्दों का पैटर्न मिला है।' : 'AI Insight: Suspicious promotional triggers, urgency, or phishing patterns detected.';
+            } else {
+                resTitle.innerText = isEn ? '✅ सुरक्षित: यह सामान्य मैसेज है' : '✅ Verified: Safe Message';
+                resReason.innerText = isEn ? 'AI विश्लेषण: इस मैसेज में कोई भी संदिग्ध या स्पैम पैटर्न नहीं पाया गया है।' : 'AI Insight: Natural conversational structure with no spam indicators found.';
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
